@@ -1,0 +1,112 @@
+arquivo,falha,condicao,severidade,SP,C,R,fs_Hz,duracao_s,janelas,bateria_V,invalidos,dup_de,status
+F0_SV0_SP1_C1_R1,F0,saudável,0,1,1,1,10000,60.0,60,16.1,0,,selecionado
+F0_SV0_SP1_C1_R2,F0,saudável,0,1,1,2,10000,60.0,60,16.28,0,,selecionado
+F0_SV0_SP1_C1_R3,F0,saudável,0,1,1,3,10000,60.0,60,16.3,0,,selecionado
+F1_SV1_SP1_C1,F1,danificado,1,1,1,0,10000,60.0,60,15.59,0,,selecionado
+F1_SV2_SP1_C1,F1,danificado,2,1,1,0,10000,60.0,60,15.25,0,,selecionado
+F1_SV3_SP1_C1,F1,danificado,3,1,1,0,10000,60.0,60,14.99,0,,selecionado
+F2_SV1_SP1_C1,F2,danificado,1,1,1,0,10000,60.0,60,14.82,0,,selecionado
+F2_SV2_SP1_C1,F2,danificado,2,1,1,0,10000,60.0,60,14.72,0,,selecionado
+F2_SV3_SP1_C1,F2,danificado,3,1,1,0,10000,60.0,60,14.94,0,,selecionado
+F3_SV1_SP1_C1,F3,danificado,1,1,1,0,10000,60.0,60,15.27,0,,selecionado
+F3_SV2_SP1_C1,F3,danificado,2,1,1,0,10000,60.0,60,13.23,0,,selecionado
+F3_SV3_SP1_C1,F3,danificado,3,1,1,0,10000,60.0,60,15.24,0,,selecionado
+F0_SV0_SP2_C1_R1,F0,saudável,0,2,1,1,10000,60.0,60,15.85,0,,selecionado
+F0_SV0_SP2_C1_R2,F0,saudável,0,2,1,2,10000,60.0,60,15.97,0,,selecionado
+F0_SV0_SP2_C1_R3,F0,saudável,0,2,1,3,10000,60.0,60,16.02,0,,selecionado
+F1_SV1_SP2_C1,F1,danificado,1,2,1,0,10000,60.0,60,15.35,0,,selecionado
+F1_SV2_SP2_C1,F1,danificado,2,2,1,0,10000,60.0,60,15.05,0,,selecionado
+F1_SV3_SP2_C1,F1,danificado,3,2,1,0,10000,60.0,60,14.82,0,,selecionado
+F2_SV1_SP2_C1,F2,danificado,1,2,1,0,10000,60.0,60,14.66,0,,selecionado
+F2_SV2_SP2_C1,F2,danificado,2,2,1,0,10000,60.0,60,14.57,0,,selecionado
+F2_SV3_SP2_C1,F2,danificado,3,2,1,0,10000,60.0,60,14.78,0,,selecionado
+F3_SV1_SP2_C1,F3,danificado,1,2,1,0,10000,60.0,60,15.18,0,,selecionado
+F3_SV2_SP2_C1,F3,danificado,2,2,1,0,10000,60.0,60,15.81,0,,selecionado
+F3_SV3_SP2_C1,F3,danificado,3,2,1,0,10000,60.0,60,15.03,0,,selecionado
+F0_SV0_SP3_C1_R1,F0,saudável,0,3,1,1,10000,60.0,60,15.42,0,,selecionado
+F0_SV0_SP3_C1_R2,F0,saudável,0,3,1,2,10000,60.0,60,15.45,0,,selecionado
+F0_SV0_SP3_C1_R3,F0,saudável,0,3,1,3,10000,60.0,60,15.55,0,,selecionado
+F1_SV1_SP3_C1,F1,danificado,1,3,1,0,10000,60.0,60,14.97,0,,selecionado
+F1_SV2_SP3_C1,F1,danificado,2,3,1,0,10000,60.0,60,14.72,0,,selecionado
+F1_SV3_SP3_C1,F1,danificado,3,3,1,0,10000,60.0,60,14.52,0,,selecionado
+F2_SV1_SP3_C1,F2,danificado,1,3,1,0,10000,60.0,60,14.39,0,,selecionado
+F2_SV2_SP3_C1,F2,danificado,2,3,1,0,10000,60.0,60,14.32,0,,selecionado
+F2_SV3_SP3_C1,F2,danificado,3,3,1,0,10000,60.0,60,14.5,0,,selecionado
+F3_SV1_SP3_C1,F3,danificado,1,3,1,0,10000,60.0,60,15.07,0,,selecionado
+F3_SV2_SP3_C1,F3,danificado,2,3,1,0,10000,60.0,60,15.32,0,,selecionado
+F3_SV3_SP3_C1,F3,danificado,3,3,1,0,10000,60.0,60,14.69,0,,selecionado
+F0_SV0_SP1_C2_R1,F0,saudável,0,1,2,1,10000,60.0,60,16.1,0,F0_SV0_SP1_C1_R1,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP1_C2_R2,F0,saudável,0,1,2,2,10000,60.0,60,16.28,0,F0_SV0_SP1_C1_R2,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP1_C2_R3,F0,saudável,0,1,2,3,10000,60.0,60,16.3,0,F0_SV0_SP1_C1_R3,excluído (C2: saudáveis duplicados de C1)
+F1_SV1_SP1_C2,F1,danificado,1,1,2,0,10000,60.0,60,16.33,0,,excluído (C2: saudáveis duplicados de C1)
+F1_SV2_SP1_C2,F1,danificado,2,1,2,0,10000,60.0,60,15.92,0,,excluído (C2: saudáveis duplicados de C1)
+F1_SV3_SP1_C2,F1,danificado,3,1,2,0,10000,60.0,60,15.45,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV1_SP1_C2,F2,danificado,1,1,2,0,10000,60.0,60,15.15,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV2_SP1_C2,F2,danificado,2,1,2,0,10000,60.0,60,14.91,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV3_SP1_C2,F2,danificado,3,1,2,0,10000,60.0,60,14.77,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV1_SP1_C2,F3,danificado,1,1,2,0,10000,60.0,60,14.7,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV2_SP1_C2,F3,danificado,2,1,2,0,10000,60.0,60,14.56,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV3_SP1_C2,F3,danificado,3,1,2,0,10000,60.0,60,14.35,0,,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP2_C2_R1,F0,saudável,0,2,2,1,10000,60.0,60,15.85,0,F0_SV0_SP2_C1_R1,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP2_C2_R2,F0,saudável,0,2,2,2,10000,60.0,60,15.97,0,F0_SV0_SP2_C1_R2,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP2_C2_R3,F0,saudável,0,2,2,3,10000,60.0,60,16.02,0,F0_SV0_SP2_C1_R3,excluído (C2: saudáveis duplicados de C1)
+F1_SV1_SP2_C2,F1,danificado,1,2,2,0,10000,60.0,60,16.1,0,,excluído (C2: saudáveis duplicados de C1)
+F1_SV2_SP2_C2,F1,danificado,2,2,2,0,10000,60.0,60,15.68,0,,excluído (C2: saudáveis duplicados de C1)
+F1_SV3_SP2_C2,F1,danificado,3,2,2,0,10000,60.0,60,15.25,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV1_SP2_C2,F2,danificado,1,2,2,0,10000,60.0,60,14.96,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV2_SP2_C2,F2,danificado,2,2,2,0,10000,60.0,60,14.75,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV3_SP2_C2,F2,danificado,3,2,2,0,10000,60.0,60,14.62,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV1_SP2_C2,F3,danificado,1,2,2,0,10000,60.0,60,14.56,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV2_SP2_C2,F3,danificado,2,2,2,0,10000,60.0,60,14.39,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV3_SP2_C2,F3,danificado,3,2,2,0,10000,60.0,60,14.07,0,,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP3_C2_R1,F0,saudável,0,3,2,1,10000,60.0,60,15.42,0,F0_SV0_SP3_C1_R1,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP3_C2_R2,F0,saudável,0,3,2,2,10000,60.0,60,15.45,0,F0_SV0_SP3_C1_R2,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP3_C2_R3,F0,saudável,0,3,2,3,10000,60.0,60,15.55,0,F0_SV0_SP3_C1_R3,excluído (C2: saudáveis duplicados de C1)
+F1_SV1_SP3_C2,F1,danificado,1,3,2,0,10000,60.0,60,15.65,0,,excluído (C2: saudáveis duplicados de C1)
+F1_SV2_SP3_C2,F1,danificado,2,3,2,0,10000,60.0,60,15.18,0,,excluído (C2: saudáveis duplicados de C1)
+F1_SV3_SP3_C2,F1,danificado,3,3,2,0,10000,60.0,60,14.89,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV1_SP3_C2,F2,danificado,1,3,2,0,10000,60.0,60,14.65,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV2_SP3_C2,F2,danificado,2,3,2,0,10000,60.0,60,14.48,0,,excluído (C2: saudáveis duplicados de C1)
+F2_SV3_SP3_C2,F2,danificado,3,3,2,0,10000,60.0,60,14.38,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV1_SP3_C2,F3,danificado,1,3,2,0,10000,60.0,60,14.3,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV2_SP3_C2,F3,danificado,2,3,2,0,10000,60.0,60,14.09,0,,excluído (C2: saudáveis duplicados de C1)
+F3_SV3_SP3_C2,F3,danificado,3,3,2,0,10000,60.0,60,14.4,0,,excluído (C2: saudáveis duplicados de C1)
+F0_SV0_SP1_C3_R1,F0,saudável,0,1,3,1,10000,20.0,20,16.36,0,,selecionado
+F0_SV0_SP1_C3_R2,F0,saudável,0,1,3,2,10000,60.0,60,16.4,0,,selecionado
+F0_SV0_SP1_C3_R3,F0,saudável,0,1,3,3,10000,60.0,60,16.33,0,,selecionado
+F1_SV1_SP1_C3,F1,danificado,1,1,3,0,10000,20.0,20,16.27,0,,selecionado
+F1_SV2_SP1_C3,F1,danificado,2,1,3,0,10000,20.0,20,16.18,0,,selecionado
+F1_SV3_SP1_C3,F1,danificado,3,1,3,0,10000,20.0,20,16.1,0,,selecionado
+F2_SV1_SP1_C3,F2,danificado,1,1,3,0,10000,20.0,20,16.01,0,,selecionado
+F2_SV2_SP1_C3,F2,danificado,2,1,3,0,10000,20.0,20,15.97,0,,selecionado
+F2_SV3_SP1_C3,F2,danificado,3,1,3,0,10000,20.0,20,15.92,0,,selecionado
+F3_SV1_SP1_C3,F3,danificado,1,1,3,0,10000,20.0,20,15.8,0,,selecionado
+F3_SV2_SP1_C3,F3,danificado,2,1,3,0,10000,20.0,20,15.66,0,,selecionado
+F3_SV3_SP1_C3,F3,danificado,3,1,3,0,10000,20.0,20,15.59,0,,selecionado
+F0_SV0_SP2_C3_R1,F0,saudável,0,2,3,1,10000,20.0,20,16.31,0,,selecionado
+F0_SV0_SP2_C3_R2,F0,saudável,0,2,3,2,10000,60.0,60,16.32,0,,selecionado
+F0_SV0_SP2_C3_R3,F0,saudável,0,2,3,3,10000,60.0,60,16.25,0,,selecionado
+F1_SV1_SP2_C3,F1,danificado,1,2,3,0,10000,20.0,20,16.22,0,,selecionado
+F1_SV2_SP2_C3,F1,danificado,2,2,3,0,10000,20.0,20,16.13,0,,selecionado
+F1_SV3_SP2_C3,F1,danificado,3,2,3,0,10000,20.0,20,16.04,0,,selecionado
+F2_SV1_SP2_C3,F2,danificado,1,2,3,0,10000,20.0,20,15.97,0,,selecionado
+F2_SV2_SP2_C3,F2,danificado,2,2,3,0,10000,20.0,20,15.93,0,,selecionado
+F2_SV3_SP2_C3,F2,danificado,3,2,3,0,10000,20.0,20,15.87,0,,selecionado
+F3_SV1_SP2_C3,F3,danificado,1,2,3,0,10000,20.0,20,15.72,0,,selecionado
+F3_SV2_SP2_C3,F3,danificado,2,2,3,0,10000,20.0,20,15.61,0,,selecionado
+F3_SV3_SP2_C3,F3,danificado,3,2,3,0,10000,20.0,20,15.54,0,,selecionado
+F0_SV0_SP3_C3_R1,F0,saudável,0,3,3,1,10000,20.0,20,16.22,0,,selecionado
+F0_SV0_SP3_C3_R2,F0,saudável,0,3,3,2,10000,60.0,60,16.16,0,,selecionado
+F0_SV0_SP3_C3_R3,F0,saudável,0,3,3,3,10000,60.0,60,16.09,0,,selecionado
+F1_SV1_SP3_C3,F1,danificado,1,3,3,0,10000,20.0,20,16.14,0,,selecionado
+F1_SV2_SP3_C3,F1,danificado,2,3,3,0,10000,20.0,20,16.04,0,,selecionado
+F1_SV3_SP3_C3,F1,danificado,3,3,3,0,10000,20.0,20,15.96,0,,selecionado
+F2_SV1_SP3_C3,F2,danificado,1,3,3,0,10000,20.0,20,15.88,0,,selecionado
+F2_SV2_SP3_C3,F2,danificado,2,3,3,0,10000,20.0,20,15.84,0,,selecionado
+F2_SV3_SP3_C3,F2,danificado,3,3,3,0,10000,20.0,20,15.77,0,,selecionado
+F3_SV1_SP3_C3,F3,danificado,1,3,3,0,10000,20.0,20,15.61,0,,selecionado
+F3_SV2_SP3_C3,F3,danificado,2,3,3,0,10000,20.0,20,15.52,0,,selecionado
+F3_SV3_SP3_C3,F3,danificado,3,3,3,0,10000,20.0,20,15.45,0,,selecionado
+F0_SV0_SP0_C4_R1,F0,saudável,0,0,4,1,10000,120.0,120,,0,,excluído (C4/SP0: sem bateria/falha)
+F0_SV0_SP0_C4_R2,F0,saudável,0,0,4,2,10000,120.0,120,,0,,excluído (C4/SP0: sem bateria/falha)
+F0_SV0_SP0_C4_R3,F0,saudável,0,0,4,3,10000,120.0,120,,0,,excluído (C4/SP0: sem bateria/falha)

@@ -1,0 +1,18 @@
+[project]
+name = "prop-fault-vibration-analysis"
+version = "0.1.0"
+description = "Análise de sinais de vibração de drones (DronePropB) e classificação de falhas em hélices — CIN0020 Sinais e Sistemas (CIn/UFPE)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=6.29.0",
+    "jinja2>=3.1.0",
+    "jupyter>=1.1.0",
+    "matplotlib>=3.9.0",
+    "nbconvert>=7.16.0",
+    "nbformat>=5.10.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.14.0",
+]
