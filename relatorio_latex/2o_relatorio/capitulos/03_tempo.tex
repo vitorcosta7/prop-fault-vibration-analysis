@@ -1,0 +1,79 @@
+% =====================================================================
+%  CAPÍTULO 3 — ANÁLISE NO DOMÍNIO DO TEMPO
+% =====================================================================
+\section{Análise no domínio do tempo}
+\label{cap:tempo}
+
+\subsection{Sinais e características}
+
+Na \autoref{fig:tempo}, cada ciclo é uma volta da hélice (\SI{18}{\milli\second} em SP1 e \SI{7.5}{\milli\second} em SP3). As diferenças entre saudável e danificado variam por grupo e o gráfico não as quantifica, então extraímos as características da \autoref{tab:def_tempo} em janelas de \SI{1}{\second}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{fig01_sinais_tempo}
+    \caption{Aceleração no tempo (\SI{50}{\milli\second}), saudável $\times$ danificado de maior severidade, nos quatro grupos}
+    \label{fig:tempo}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Características do tempo calculadas em cada janela $x[n]$ de $N$ amostras}
+    \label{tab:def_tempo}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Característica} & \textbf{Cálculo} & \textbf{O que mede} \\
+        \midrule
+        Média & $\mu=\frac{1}{N}\sum x[n]$ & nível constante (offset) do sensor \\
+        Potência média & $P=\frac{1}{N}\sum x^2[n]$ & energia média da vibração \\
+        RMS & $\sqrt{P}$ & tamanho da vibração, na unidade do sinal \\
+        Desvio padrão & $\sigma=\sqrt{\frac{1}{N}\sum (x[n]-\mu)^2}$ & tamanho da vibração sem contar o offset \\
+        Pico absoluto & $\max|x[n]|$ & maior batida instantânea \\
+        Pico a pico & $\max x-\min x$ & distância entre o ponto mais alto e o mais baixo \\
+        Fator de crista & pico / RMS & batidas isoladas (alto) ou oscilação suave (senoide: 1,41) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Resultados e interpretação}
+
+A \autoref{tab:tempo} traz a mediana das janelas; os gráficos mostram sua dispersão.
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \rowcolors{3}{gray!14}{white}
+    \caption{Características do tempo: mediana das janelas por grupo (S = saudável, D = danificado)}
+    \label{tab:tempo}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lcccccccc}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{SP1/C1}} & \multicolumn{2}{c}{\textbf{SP3/C1}} & \multicolumn{2}{c}{\textbf{SP1/C3}} & \multicolumn{2}{c}{\textbf{SP3/C3}} \\
+        \textbf{Característica} & S & D & S & D & S & D & S & D \\
+        \midrule
+        Média ($10^{-3}$ u)        & $-0{,}81$ & $-1{,}11$ & $-1{,}63$ & $-1{,}54$ & $-0{,}64$ & $-1{,}03$ & $-0{,}81$ & $-1{,}19$ \\
+        RMS (u)                    & 0,067 & 0,023 & 0,304 & 0,198 & 0,015 & 0,016 & 0,140 & 0,129 \\
+        Potência ($10^{-3}$ u$^2$) & 4,44  & 0,53  & 92,3  & 39,0  & 0,24  & 0,25  & 19,7  & 16,7 \\
+        Desvio padrão (u)          & 0,067 & 0,023 & 0,304 & 0,198 & 0,015 & 0,016 & 0,140 & 0,129 \\
+        Pico absoluto (u)          & 0,309 & 0,129 & 1,178 & 0,835 & 0,093 & 0,099 & 0,498 & 0,427 \\
+        Pico a pico (u)            & 0,562 & 0,227 & 2,225 & 1,567 & 0,160 & 0,177 & 0,954 & 0,808 \\
+        Fator de crista            & 4,62  & 5,46  & 3,92  & 3,99  & 6,01  & 6,01  & 3,55  & 3,10 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{fig02_boxplots_tempo}
+    \caption{Boxplots de RMS, desvio padrão, pico absoluto e fator de crista. Cada coluna é um grupo, com escala própria}
+    \label{fig:box_tempo}
+    \vspace{4pt}
+
+    \includegraphics[width=0.7\textwidth]{fig03_histograma_rms}
+    \caption{Histograma do RMS das janelas em cada grupo}
+    \label{fig:hist_rms}
+\end{figure}
+
+A amplitude varia entre os grupos, inclusive quanto à condição de maior valor: em SP1/C1 o saudável tem RMS cerca de três vezes maior; em SP3/C1 a mediana dele também é maior, mas as severidades ficam acima e abaixo; em C3 os sinais são equivalentes. O fator de crista aumenta no danificado em SP1/C1 e diminui em SP3/C3. Não há, portanto, associação consistente entre dano e vibração: a amplitude depende mais da velocidade e da montagem (\autoref{cap:investigacao}). O maior valor do saudável em C1 pode vir da bateria mais carregada (\autoref{tab:registros}), mas essa causa não foi isolada.
+
+Como $\mathrm{RMS}^2=\sigma^2+\mu^2$ e a média é quase nula, RMS e desvio padrão coincidem. Somar um offset de \SI{0.3}{u} a uma janela elevou o RMS de 0,258 para \SI{0.394}{u} sem mudar a vibração, e $\sigma$ não se alterou. As demais equivalências estão na \autoref{sec:redundantes}.

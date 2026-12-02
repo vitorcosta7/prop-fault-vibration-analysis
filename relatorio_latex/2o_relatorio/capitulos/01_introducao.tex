@@ -1,0 +1,9 @@
+% =====================================================================
+%  CAPÍTULO 1 — INTRODUÇÃO
+% =====================================================================
+\section{Introdução}
+\label{cap:introducao}
+
+Quando a hélice de um drone é danificada, a vibração do motor muda. Usamos sinais reais de aceleração do conjunto DronePropB \cite{dronepropb2024} para descobrir \emph{como}, analisando 16 registros escolhidos pela monitoria nos domínios do tempo e da frequência (FFT \cite{oppenheim2010}) e verificando quais medidas diferenciam hélices saudáveis de danificadas. 
+
+O objetivo central é responder se características extraídas no domínio do tempo, no domínio da frequência ou na combinação de ambos oferecem melhor capacidade de distinguir hélices saudáveis de danificadas. Enquanto a etapa exploratória concentrou-se em um recorte controlado de 16 arquivos para inspeção visual de formas de onda, espectros, resolução espectral e \textit{aliasing}, a etapa de aprendizado de máquina expande o estudo para uma auditoria completa dos 111 arquivos originais do dataset, culminando em 72 ensaios válidos (3.120 janelas de 1\,s) avaliados sem vazamento de dados.

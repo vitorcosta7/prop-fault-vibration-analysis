@@ -1,0 +1,33 @@
+% =====================================================================
+%  CAPÍTULO 8 — Auditoria do dataset 
+% =====================================================================
+
+\section{Metodologia de classificação (Machine Learning)}
+\label{cap:metodologia}
+
+\subsection{Conjuntos de características (Modelos A, B e C)}
+
+Definimos três modelos treinados com o mesmo algoritmo e o mesmo protocolo:
+
+\begin{itemize}
+    \item \textbf{Modelo A (Tempo -- 3 atributos):} \texttt{desvio}, \texttt{pico} e \texttt{fator\_crista}.
+    \item \textbf{Modelo B (Frequência -- 5 atributos):} \texttt{f\_dom}, \texttt{centroide}, \texttt{entropia}, \texttt{Prel\_B1} e \texttt{Prel\_B3}.
+    \item \textbf{Modelo C (Combinado -- 8 atributos):} união exata dos conjuntos A e B.
+\end{itemize}
+
+\subsection{Algoritmo escolhido e parâmetros}
+
+Adotamos o \textbf{\textit{Random Forest}} (\texttt{RandomForestClassifier}) como classificador principal. O método treina um conjunto (\textit{ensemble}) de árvores de decisão sobre reamostragens \textit{bootstrap}, selecionando subconjuntos aleatórios de variáveis em cada divisão e combinando as predições por votação majoritária. Sua escolha baseia-se em quatro critérios alinhados aos sinais do \textit{DronePropB}: (i) invariância a escalas heterogêneas (\texttt{u}, \texttt{Hz}, \texttt{\%}); (ii) modelagem natural de interações não lineares entre velocidade e montagem sem usar esses rótulos como entrada; (iii) tratamento do desbalanceamento (30,8\% saudáveis vs.\ 69,2\% danificadas) via \texttt{class\_weight='balanced'}; e (iv) interpretabilidade por importância de variáveis. Os hiperparâmetros foram fixados em \texttt{n\_estimators=200}, \texttt{max\_depth=8}, \texttt{min\_samples\_leaf=2}, \texttt{class\_weight='balanced'} e \texttt{random\_state=42}.
+
+\subsection{Validação sem vazamento de dados (\textit{Data Leakage})}
+
+Como as janelas de 1\,s extraídas de um mesmo ensaio estacionário são altamente correlacionadas, uma divisão aleatória por janela espalha trechos quase idênticos do mesmo arquivo entre treino e teste. Para comprovar esse efeito, o Colab executou um experimento de controle (Figura~\ref{fig:vazamento}): o \textit{split} aleatório por janela inflou artificialmente a acurácia em \textbf{+16 a +21 pontos percentuais} (atingindo $\approx$94--95\% nos Modelos B e C e 70\% no A) e mascarou a perda de generalização do Modelo C.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig11_vazamento_dados.png}
+    \caption{Comparação entre divisão aleatória por janela (com vazamento) e validação cruzada 3-fold estritamente por arquivo (sem vazamento).}
+    \label{fig:vazamento}
+\end{figure}
+
+Para eliminar totalmente o vazamento, implementamos uma \textbf{validação cruzada 3-fold estritamente por arquivo} (\texttt{Fold $k$ = R$_k$ + SV$_k$}, para $k \in \{1,2,3\}$). Em cada \textit{fold}, \textbf{48 arquivos} (2 repetições saudáveis + 2 severidades de cada falha em todas as velocidades e montagens) treinam os modelos, e os \textbf{24 arquivos inéditos restantes} compõem o teste, com sobreposição nula de registros. Ao final, todas as 3.120 janelas recebem predições \textit{out-of-fold}. A \textbf{classe positiva} para precisão, \textit{recall} e F1-score é \textbf{danificado (rótulo 1)}, pois falhar em detectar uma hélice danificada representa o maior risco operacional.
