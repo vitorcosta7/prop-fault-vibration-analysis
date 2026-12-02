@@ -8,7 +8,7 @@ Projeto da disciplina CIN0020 Sinais e Sistemas (2026.2). Usamos sinais de vibra
 |---|---|
 | Ver o código e os resultados da entrega 2 | [`notebooks/02_entrega2_modelos_ml.ipynb`](notebooks/02_entrega2_modelos_ml.ipynb) |
 | Ver o código da entrega 1 | [`notebooks/01_entrega1_analise_sinais.ipynb`](notebooks/01_entrega1_analise_sinais.ipynb) |
-| Ler o relatório final | [`relatorio/main.pdf`](relatorio/main.pdf) |
+| Ler o relatório final | [`relatorio_latex/2o_relatorio/entrega_02_grupo7_Punk-Bugs.pdf`](relatorio_latex/2o_relatorio/entrega_02_grupo7_Punk-Bugs.pdf) |
 
 O GitHub já mostra os notebooks com todos os gráficos e tabelas. Só é preciso rodar se quiser reproduzir os resultados.
 
@@ -16,7 +16,7 @@ O GitHub já mostra os notebooks com todos os gráficos e tabelas. Só é precis
 
 ### Opção 1: Google Colab (sem instalar nada)
 
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SEU_USUARIO/prop-fault-vibration-analysis/blob/main/notebooks/02_entrega2_modelos_ml.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vitorcosta7/prop-fault-vibration-analysis/blob/main/notebooks/02_entrega2_modelos_ml.ipynb)
 
 Clique no botão e depois em **Ambiente de execução > Executar tudo**. O notebook baixa sozinho a tabela de características deste repositório. Leva menos de um minuto.
 
@@ -25,7 +25,7 @@ Clique no botão e depois em **Ambiente de execução > Executar tudo**. O noteb
 Com Python 3.10 ou mais novo:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/prop-fault-vibration-analysis.git
+git clone https://github.com/vitorcosta7/prop-fault-vibration-analysis.git
 cd prop-fault-vibration-analysis
 pip install -r requirements.txt
 jupyter notebook notebooks/02_entrega2_modelos_ml.ipynb
@@ -36,11 +36,11 @@ Quem usa [`uv`](https://docs.astral.sh/uv/) pode trocar o `pip install` por `uv 
 ## Organização
 
 ```
-notebooks/   notebooks das duas entregas
-data/        tabelas de características e métricas (CSV)
-figuras/     gráficos gerados pelos notebooks (fig01 a fig15)
-relatorio/   relatório em LaTeX e o PDF
-nosso dataset/  os 16 arquivos .mat usados na entrega 1
+notebooks/         notebooks das duas entregas
+data/              tabelas de características e métricas (CSV)
+figuras/           gráficos gerados pelos notebooks (fig01 a fig15)
+relatorio_latex/   relatório em LaTeX e o PDF
+nosso dataset/     os 16 arquivos .mat usados na entrega 1
 ```
 
 Arquivos em `data/`:
