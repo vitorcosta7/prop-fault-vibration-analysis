@@ -1,0 +1,50 @@
+% =====================================================================
+%  CAPÍTULO 4 — RESULTADOS
+% =====================================================================
+\section{Resultados}
+\label{cap:resultados}
+
+A \autoref{tab:metricas} resume o desempenho dos três modelos e a \autoref{fig:confusao}, as matrizes de confusão.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Métricas dos modelos (divisão por arquivo, \num{3120} janelas)}
+    \label{tab:metricas}
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Modelo} & \textbf{Acurácia} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1 (danif.)} & \textbf{F1-macro} \\
+        \midrule
+        A (tempo)        & 0,539 & 0,702 & 0,581 & 0,636 & 0,504 \\
+        B (frequência)   & \textbf{0,780} & \textbf{0,841} & \textbf{0,843} & \textbf{0,842} & \textbf{0,742} \\
+        C (combinado)    & 0,729 & 0,804 & 0,806 & 0,805 & 0,682 \\
+        \midrule
+        Chute fixo ``danificado'' & 0,692 & 0,692 & 1,000 & 0,818 & 0,409 \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig12_matrizes_confusao}
+    \caption{Matrizes de confusão; entre parênteses, a porcentagem de cada classe real}
+    \label{fig:confusao}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+\textbf{Modelo A (tempo).} Teve F1-macro de 0,50, pouco acima do chute fixo, e acurácia de 54\%, abaixo dos 69\% de responder sempre ``danificado''. Acertou 44\% das janelas saudáveis e 58\% das danificadas. Em gravações que nunca viu, RMS, pico e fator de crista quase não informaram a condição da hélice.
+
+\textbf{Modelo B (frequência).} Foi o melhor em todas as métricas: F1-macro de 0,74 e acurácia de 78\%. Reconheceu 84\% das janelas danificadas e 64\% das saudáveis; a maior parte dos erros está em gravações saudáveis classificadas como danificadas.
+
+\textbf{Modelo C (combinado).} Ficou entre os dois (F1-macro de 0,68, acurácia de 73\%). Acrescentar as características do tempo às da frequência piorou o resultado.
+
+\textbf{Efeito da divisão.} Para medir o efeito da divisão por arquivo, repetimos o treino sorteando janelas (\autoref{fig:vazamento}). Os modelos B e C passam de 94\% de acurácia e o A vai a 70\%. A diferença de 16 a 21 pontos é o quanto o modelo ``reconhece a gravação'' em vez da condição da hélice; se tivéssemos sorteado janelas, teríamos concluído que os três modelos são muito melhores e que B e C empatam.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{fig11_vazamento_dados}
+    \caption{Acurácia sorteando janelas (cinza) e separando por arquivo (colorido)}
+    \label{fig:vazamento}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}

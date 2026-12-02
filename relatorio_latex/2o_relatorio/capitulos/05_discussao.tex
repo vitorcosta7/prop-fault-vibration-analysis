@@ -1,0 +1,37 @@
+% =====================================================================
+%  CAPÍTULO 5 — DISCUSSÃO
+% =====================================================================
+\section{Discussão}
+\label{cap:discussao}
+
+\subsection{Por que combinar os domínios piorou}
+
+Para entender o Modelo C, comparamos duas medidas de importância (\autoref{fig:importancia}). A da esquerda mostra quanto cada característica foi usada pelas árvores no treino. A da direita mostra quanto o F1-macro cai no teste quando embaralhamos aquela coluna: se quase não cai, a característica não ajudou a acertar gravações novas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{fig14_importancia_features}
+    \caption{Importância das características no Modelo C (média das três divisões)}
+    \label{fig:importancia}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+No treino, RMS e pico são tão usados quanto as características espectrais. No teste, as cinco espectrais ocupam as primeiras posições e as do tempo ficam perto de zero. Ou seja, a amplitude ajuda a separar os arquivos de treino, mas esse padrão não se repete em gravações novas. As árvores do Modelo C gastam parte das divisões com amplitude e por isso erram mais que as do Modelo B. A frequência dominante foi a característica mais útil, seguida do centroide.
+
+\subsection{Montagem, bateria e velocidade}
+
+Como em C1 a bateria era mais baixa nos danificados, o modelo poderia estar aprendendo a bateria e não a hélice. Separando o F1-macro por montagem e por velocidade (\autoref{fig:condicao}), o Modelo B é o melhor nas duas montagens: 0,79 contra 0,52 do A em C1, e 0,62 contra 0,44 em C3, onde a bateria é estável. A vantagem da frequência não vem só da bateria. Ainda assim, em C1 parte do que o Modelo B aprende pode ser a rotação mais lenta dos danificados, já que a frequência dominante acompanha a rotação, e com esses dados não conseguimos separar totalmente os dois efeitos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{fig15_desempenho_por_condicao}
+    \caption{F1-macro por montagem (C1, C3) e por velocidade (SP1 a SP3)}
+    \label{fig:condicao}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+C3 é mais difícil para todos os modelos. Isso bate com a primeira entrega: nessa montagem saudável e danificado têm RMS parecido e a diferença aparece só na distribuição da energia entre harmônicos. Por velocidade, os três modelos pioram de SP1 para SP3, e em SP3 o Modelo C cai bem mais que o B (0,51 contra 0,67): com rotação alta, a amplitude varia mais entre gravações e as características do tempo atrapalham mais.
+
+\subsection{Limitações}
+
+Há só três gravações saudáveis por velocidade e montagem, então cada parte de teste tem poucas gravações saudáveis distintas, e a variação entre elas pesa no resultado. Os falsos positivos do Modelo B se concentram em poucas gravações: 4 das 18 gravações saudáveis respondem por 228 dos 345 erros, com quase todas as janelas delas classificadas como danificadas. O modelo erra a gravação inteira, e não janelas soltas, o que mostra que uma repetição saudável pode ser bem diferente da outra. Também não testamos outros algoritmos.

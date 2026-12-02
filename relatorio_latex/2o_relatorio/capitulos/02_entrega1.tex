@@ -1,0 +1,25 @@
+% =====================================================================
+%  CAPÍTULO 2 — O QUE A PRIMEIRA ENTREGA MOSTROU
+% =====================================================================
+\section{O que a primeira entrega mostrou}
+\label{cap:entrega1}
+
+Na primeira etapa comparamos 16 registros do acelerômetro piezoelétrico (\num{10000} amostras/s), em quatro grupos de mesma velocidade e montagem (SP1 e SP3, montagens C1 e C3), divididos em janelas de \SI{1}{\second}. Três resultados guiaram esta entrega:
+
+\begin{itemize}
+    \item \textbf{No tempo, a amplitude depende mais da operação do que da hélice.} O RMS do saudável era três vezes maior que o do danificado em SP1/C1, mas praticamente igual em C3. Não houve uma tendência do dano que valesse para todos os grupos.
+    \item \textbf{Na frequência, o dano muda onde a energia fica.} Os picos do espectro são múltiplos da rotação, e o dano redistribui a energia entre eles. Em SP3/C3, por exemplo, a fração da potência na banda da rotação ($B_1$) passou de cerca de 40\% para 84\%. Potência por banda, centroide e entropia foram as medidas que mais separaram as condições (\autoref{fig:melhores}).
+    \item \textbf{Há medidas redundantes.} RMS, desvio padrão e potência carregam a mesma informação; pela relação de Parseval, a potência total do espectro também. As três bandas somam 100\%, então basta usar duas.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{fig09_melhores}
+    \caption{RMS, potência em $B_1$ e centroide em cada grupo (primeira entrega)}
+    \label{fig:melhores}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+Com isso definimos os conjuntos de características. \textbf{Tempo (A):} RMS, pico absoluto e fator de crista. \textbf{Frequência (B):} frequência dominante, centroide espectral, entropia espectral e potência relativa nas bandas $B_1$ (5 a \SI{250}{\hertz}) e $B_3$ (1 a \SI{5}{\kilo\hertz}). \textbf{Combinado (C):} as oito.
+
+Também vimos que, em C1, os ensaios danificados foram feitos com a bateria mais baixa (13,2 a \SI{15,8}{\volt}, contra 15,4 a \SI{16,3}{\volt} nos saudáveis), o que reduz a rotação do motor. Em C3 a bateria ficou estável. Esse detalhe volta na discussão.

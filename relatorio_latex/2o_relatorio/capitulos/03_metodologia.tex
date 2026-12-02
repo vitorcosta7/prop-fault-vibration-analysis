@@ -1,0 +1,31 @@
+% =====================================================================
+%  CAPÍTULO 3 — PROCESSO E METODOLOGIA
+% =====================================================================
+\section{Processo e metodologia}
+\label{cap:metodologia}
+
+\subsection{De 16 para 72 arquivos}
+
+Os 16 registros da primeira entrega tinham só uma gravação saudável (R3) por grupo. Para avaliar um classificador, o teste precisa ter gravações que o modelo não viu no treino, e com uma única gravação saudável isso é impossível. Voltamos então aos 111 arquivos do DronePropB e ficamos com 72:
+
+\begin{itemize}
+    \item excluímos a montagem C4 (3 arquivos), que só tem saudáveis e não registra a bateria;
+    \item excluímos a montagem C2 (36 arquivos), porque comparando os vetores de vibração verificamos que seus 9 saudáveis são cópias exatas dos 9 saudáveis de C1;
+    \item mantivemos C1 e C3 inteiras: 3 velocidades, 3 repetições saudáveis (R1 a R3), 3 tipos de dano (F1 a F3) e 3 severidades.
+\end{itemize}
+
+São 18 arquivos saudáveis e 54 danificados, que geram \num{3120} janelas de \SI{1}{\second} (960 saudáveis e \num{2160} danificadas). As características foram calculadas com as mesmas fórmulas da primeira entrega e salvas numa tabela, de onde o notebook lê tudo.
+
+\subsection{Divisão entre treino e teste}
+
+Janelas de um mesmo arquivo são quase iguais, porque o sinal é praticamente estacionário. Se as janelas fossem sorteadas entre treino e teste, o modelo seria testado em trechos de gravações que já viu e pareceria melhor do que é. Por isso a divisão é feita \textbf{por arquivo}, em três partes: a parte $k$ contém a repetição saudável R$k$ e os danificados de severidade SV$k$, em todas as velocidades e montagens (24 arquivos cada). Treinamos com duas partes e testamos na terceira, três vezes, e juntamos as previsões. Assim cada janela é avaliada uma vez por um modelo que nunca viu o arquivo dela. A mesma divisão foi usada para os três modelos.
+
+\subsection{Algoritmo}
+
+Usamos o Random Forest \cite{breiman2001}, da biblioteca scikit-learn \cite{pedregosa2011}. Ele combina várias árvores de decisão. Cada árvore é treinada com uma amostra sorteada das janelas e, a cada divisão, considera só algumas características; a classe final é a mais votada entre as árvores.
+
+Com o prazo curto, preferimos escolher um algoritmo e aplicá-lo bem a comparar vários. O Random Forest nos pareceu o mais adequado porque nossos dados são uma tabela com características de tipos e escalas muito diferentes (Hz, porcentagem, amplitude, razões), com relações não lineares (o efeito do dano muda com a velocidade e a montagem) e com ruído. Ele lida com isso sem exigir normalização e é simples de implementar. Os parâmetros foram: 200 árvores; profundidade máxima 8 e pelo menos 2 janelas por folha, para as árvores não decorarem os arquivos de treino; e pesos de classe balanceados, porque as janelas saudáveis são minoria.
+
+\subsection{Métricas}
+
+Calculamos acurácia, precisão, recall e F1-score, tomando ``danificado'' como classe positiva, e a matriz de confusão de cada modelo. Como 69\% das janelas são danificadas, um classificador que responde sempre ``danificado'' já teria 69\% de acurácia sem aprender nada. Por isso usamos como métrica principal o \textbf{F1-macro}, a média do F1 das duas classes, que não é inflada pelo desbalanceamento (nesse caso, o chute fixo fica em 0,41).
