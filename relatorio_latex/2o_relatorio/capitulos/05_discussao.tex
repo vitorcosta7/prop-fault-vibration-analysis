@@ -6,14 +6,14 @@
 
 \subsection{Por que combinar os domínios piorou}
 
-Para entender o Modelo C, comparamos duas medidas de importância (\autoref{fig:importancia}). A da esquerda mostra quanto cada característica foi usada pelas árvores no treino. A da direita mostra quanto o F1-macro cai no teste quando embaralhamos aquela coluna: se quase não cai, a característica não ajudou a acertar gravações novas.
+Para entender por que o Modelo C teve desempenho pior, comparamos dois gráficos de importância (\autoref{fig:importancia}). 
+O da esquerda mostra o quanto o modelo se apoiou em cada característica durante o treino. Já o da direita testa se ela realmente faz falta na prática: embaralhamos os valores de uma característica por vez no conjunto de teste e medimos o quanto o desempenho (F1-macro) cai. Ou seja, se a nota quase não muda, significa que aquela característica não estava ajudando a acertar gravações novas.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.78\textwidth]{fig14_importancia_features}
     \caption{Importância das características no Modelo C (média das três divisões)}
     \label{fig:importancia}
-    \legend{Fonte: Elaborado pelos autores (2026).}
 \end{figure}
 
 No treino, RMS e pico são tão usados quanto as características espectrais. No teste, as cinco espectrais ocupam as primeiras posições e as do tempo ficam perto de zero. Ou seja, a amplitude ajuda a separar os arquivos de treino, mas esse padrão não se repete em gravações novas. As árvores do Modelo C gastam parte das divisões com amplitude e por isso erram mais que as do Modelo B. A frequência dominante foi a característica mais útil, seguida do centroide.
@@ -27,7 +27,6 @@ Como em C1 a bateria era mais baixa nos danificados, o modelo poderia estar apre
     \includegraphics[width=0.62\textwidth]{fig15_desempenho_por_condicao}
     \caption{F1-macro por montagem (C1, C3) e por velocidade (SP1 a SP3)}
     \label{fig:condicao}
-    \legend{Fonte: Elaborado pelos autores (2026).}
 \end{figure}
 
 C3 é mais difícil para todos os modelos. Isso bate com a primeira entrega: nessa montagem saudável e danificado têm RMS parecido e a diferença aparece só na distribuição da energia entre harmônicos. Por velocidade, os três modelos pioram de SP1 para SP3, e em SP3 o Modelo C cai bem mais que o B (0,51 contra 0,67): com rotação alta, a amplitude varia mais entre gravações e as características do tempo atrapalham mais.

@@ -14,7 +14,7 @@ Os 16 registros da primeira entrega tinham só uma gravação saudável (R3) por
     \item mantivemos C1 e C3 inteiras: 3 velocidades, 3 repetições saudáveis (R1 a R3), 3 tipos de dano (F1 a F3) e 3 severidades.
 \end{itemize}
 
-São 18 arquivos saudáveis e 54 danificados, que geram \num{3120} janelas de \SI{1}{\second} (960 saudáveis e \num{2160} danificadas). As características foram calculadas com as mesmas fórmulas da primeira entrega e salvas numa tabela, de onde o notebook lê tudo.
+São 18 arquivos saudáveis e 54 danificados, que geram \num{3120} janelas de \SI{1}{\second} (960 saudáveis e \num{2160} danificadas). As características foram calculadas com as mesmas fórmulas da primeira entrega e salvas em arquivos .csv em formato tabela de onde o notebook lê.
 
 \subsection{Divisão entre treino e teste}
 
@@ -22,7 +22,8 @@ Janelas de um mesmo arquivo são quase iguais, porque o sinal é praticamente es
 
 \subsection{Algoritmo}
 
-Usamos o Random Forest \cite{breiman2001}, da biblioteca scikit-learn \cite{pedregosa2011}. Ele combina várias árvores de decisão. Cada árvore é treinada com uma amostra sorteada das janelas e, a cada divisão, considera só algumas características; a classe final é a mais votada entre as árvores.
+Usamos o Random Forest \cite{breiman2001}, da biblioteca scikit-learn \cite{pedregosa2011}. Ele combina várias árvores de decisão.
+Cada árvore é treinada com uma amostra sorteada das janelas e, a cada divisão, considera só algumas características. A classe final é a mais votada entre as árvores.
 
 Com o prazo curto, preferimos escolher um algoritmo e aplicá-lo bem a comparar vários. O Random Forest nos pareceu o mais adequado porque nossos dados são uma tabela com características de tipos e escalas muito diferentes (Hz, porcentagem, amplitude, razões), com relações não lineares (o efeito do dano muda com a velocidade e a montagem) e com ruído. Ele lida com isso sem exigir normalização e é simples de implementar. Os parâmetros foram: 200 árvores; profundidade máxima 8 e pelo menos 2 janelas por folha, para as árvores não decorarem os arquivos de treino; e pesos de classe balanceados, porque as janelas saudáveis são minoria.
 

@@ -20,3 +20,5 @@ Thumbs.db
 *.idx
 *.log
 *.toc
+*.bbl
+*.blg
